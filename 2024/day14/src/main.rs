@@ -1,4 +1,3 @@
-use core::f32;
 use std::{collections::HashSet, fs};
 use regex::Regex;
 

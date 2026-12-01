@@ -1,8 +1,5 @@
 use std::{fs, time::Instant};
-fn main() {
-    let pathname = "input.txt";
-    //let pathname = "exemple.txt";
-    //let pathname = "exemple2.txt";
+fn p1(pathname: &str) {
     let input = fs::read_to_string(pathname).unwrap();
     let input = input.trim();
     let input = input.split(',');
@@ -83,4 +80,16 @@ fn main() {
             println!("True : 1227775554");
         }
     }
+}
+
+fn p2(pathname: &str) {
+    println!("Partie 2");
+    
+}
+fn main() {
+    let pathname = "input.txt";
+    p1(pathname);
+    p2(pathname);
+    //let pathname = "exemple.txt";
+    //let pathname = "exemple2.txt";
 }
