@@ -44,33 +44,34 @@ fn p1(input: &String) {
 fn p2(input: &String) {
     let mut res: usize = 0;
     let mut counts = [0; 6];
-
+    //ROYGBV
     for c in input.trim().chars() {
-        println!("eee{}!!!", c);
         let idx = get_idx(c);
         if counts[idx] == 0 {
             counts[idx] += 1;
+        } else if counts[idx] == 1 {
+            counts[idx] += 5;
         } else {
             counts[idx] += 6;
         }
-        /*match c {
-            'r' => {
-                if counts[0] == 0 {
-                    counts[0] += 1
-                } else {
-                    counts[0] *= 6
-                }
-            }
-            'o' => counts[1] += 1,
-            'y' => counts[2] += 1,
-            'g' => counts[3] += 1,
-            'b' => counts[4] += 1,
-            'v' => counts[5] += 1,
-            _ => {}
-        }*/
     }
-    //res += counts[0] * 6;
     res += counts.iter().sum::<usize>();
+    //println!("{:?}", counts);
+    if counts[0] > 0 {
+        res += 6;
+    } else if counts[5] > 0 {
+        res += 5;
+    } else if counts[4] > 0 {
+        res += 4;
+    } else if counts[3] > 0 {
+        res += 3;
+    } else if counts[2] > 0 {
+        res += 2;
+    } else if counts[1] > 0 {
+        res += 1;
+    }
+    //ROYGBVR
+    //res += counts[0] * 6;
     let mut last = 0;
     for (i, n) in counts[1..].iter().rev().enumerate() {
         if *n != 0 {
@@ -81,11 +82,45 @@ fn p2(input: &String) {
             res -= 1;
         }
     }
-    println!("{res}");
+    let mut final_str = String::new();
+    for _ in 0..(counts[0] / 6) + 1 {
+        //print!("r");
+        final_str.push('r');
+    }
+    for (idx, &n) in counts[1..].iter().rev().enumerate() {
+        let mut letter = 'r';
+        if idx == 0 {
+            letter = 'v';
+        }
+        if idx == 1 {
+            letter = 'b';
+        }
+        if idx == 2 {
+            letter = 'g';
+        }
+        if idx == 3 {
+            letter = 'y';
+        }
+        if idx == 4 {
+            letter = 'o';
+        }
+        if n == 0 {
+            continue;
+        }
+        for _ in 0..(n / 6) + 1 {
+            //print!("{letter}");
+            final_str.push(letter);
+        }
+    }
+    //println!();
+    //println!("{final_str}");
+    // J'ai eu la flemme de continuer ducoup j'ai filer ca à la partie 1.
+    p1(&final_str);
+    //println!("{res}");
 }
 fn main() {
-    //let input = read_to_string("input.txt").unwrap();
-    let input = read_to_string("exemple1.txt").unwrap();
-    //p1(&input);
+    let input = read_to_string("input.txt").unwrap();
+    //let input = read_to_string("exemple1.txt").unwrap();
+    p1(&input);
     p2(&input);
 }
